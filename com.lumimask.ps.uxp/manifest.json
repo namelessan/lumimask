@@ -1,0 +1,56 @@
+{
+  "manifestVersion": 5,
+  "id": "com.lumimask.ps.uxp",
+  "name": "Lumi Mask",
+  "version": "1.0.0",
+  "main": "index.html",
+  "host": {
+    "app": "PS",
+    "minVersion": "23.3.0",
+    "data": {
+      "apiVersion": 2
+    }
+  },
+  "entrypoints": [
+    {
+      "type": "panel",
+      "id": "lumiMaskPanel",
+      "label": {
+        "default": "Lumi Mask"
+      },
+      "minimumSize": { "width": 212, "height": 440 },
+      "maximumSize": { "width": 480, "height": 1100 },
+      "preferredDockedSize": { "width": 248, "height": 620 },
+      "preferredFloatingSize": { "width": 256, "height": 640 },
+      "icons": [
+        {
+          "width": 23,
+          "height": 23,
+          "path": "icons/dark.png",
+          "scale": [1, 2],
+          "theme": ["darkest", "dark", "medium"],
+          "species": ["generic"]
+        },
+        {
+          "width": 23,
+          "height": 23,
+          "path": "icons/light.png",
+          "scale": [1, 2],
+          "theme": ["lightest", "light"],
+          "species": ["generic"]
+        }
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "width": 24,
+      "height": 24,
+      "path": "icons/plugin.png",
+      "scale": [1, 2],
+      "theme": ["all"],
+      "species": ["pluginList"]
+    }
+  ]
+}
+

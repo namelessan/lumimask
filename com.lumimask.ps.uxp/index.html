@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lumi Mask</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="theme-dark">
+  <div class="panel">
+
+    <!-- Header -->
+    <div class="panel-header">
+      <div class="brand">
+        <div class="brand-dot" id="sourceDot"></div>
+        <span class="brand-title">LUMI MASK</span>
+        <span class="bit-badge" id="bitBadge">—</span>
+      </div>
+      <div class="header-actions">
+        <div id="btnTogglePreview" class="icon-btn" role="button" tabindex="0"
+          data-help="Toggle preview visibility (before / after)">
+          <svg viewBox="0 0 16 16" width="14" height="14">
+            <path class="ico-fill" fill="#e0e0e0" d="M8 3.2C4.2 3.2 1.4 6.5 1 8c.4 1.5 3.2 4.8 7 4.8s6.6-3.3 7-4.8c-.4-1.5-3.2-4.8-7-4.8zm0 8.1c-2.7 0-4.9-2.2-5.5-3.3.6-1.1 2.8-3.3 5.5-3.3s4.9 2.2 5.5 3.3c-.6 1.1-2.8 3.3-5.5 3.3zm0-5.4a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2z"/>
+          </svg>
+        </div>
+        <div id="btnClearPreview" class="icon-btn icon-btn-danger" role="button" tabindex="0"
+          data-help="Clear preview and remove temporary Lumi Mask group">
+          <svg viewBox="0 0 16 16" width="12" height="12">
+            <path class="ico-fill" fill="#e0e0e0" d="M12.7 4.4l-1.1-1.1L8 6.9 4.4 3.3 3.3 4.4 6.9 8l-3.6 3.6 1.1 1.1L8 9.1l3.6 3.6 1.1-1.1L9.1 8l3.6-3.6z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. SOURCE Section -->
+    <div class="section">
+      <div class="section-label">SOURCE</div>
+      <div id="btnSource" class="source-btn" role="button" tabindex="0"
+        data-help="Capture (or refresh) the composite luminance source from visible layers">
+        <span class="source-btn-text">LUMINOSITY</span>
+        <span class="source-btn-sub" id="sourceSub">Click to capture image luminance</span>
+      </div>
+    </div>
+
+    <!-- 2. MASK Section -->
+    <div class="section">
+      <div class="section-head">
+        <span class="section-label no-mb">MASK</span>
+        <span class="active-mask-name" id="activeMaskLabel">None</span>
+      </div>
+
+      <!-- Lights row -->
+      <div class="mask-row-wrap">
+        <span class="mask-row-label">L</span>
+        <div class="mask-row">
+          <div class="mask-btn l1" data-mask="L1" role="button" data-help="Lights 1 — Broad highlights (x)">L1</div>
+          <div class="mask-btn l2" data-mask="L2" role="button" data-help="Lights 2 — Highlights (x²)">L2</div>
+          <div class="mask-btn l3" data-mask="L3" role="button" data-help="Lights 3 — Bright highlights (x³)">L3</div>
+          <div class="mask-btn l4" data-mask="L4" role="button" data-help="Lights 4 — Tighter highlights (x⁴)">L4</div>
+          <div class="mask-btn l5" data-mask="L5" role="button" data-help="Lights 5 — Very bright highlights (x⁵)">L5</div>
+          <div class="mask-btn l6 last" data-mask="L6" role="button" data-help="Lights 6 — Extreme highlights (x⁶)">L6</div>
+        </div>
+      </div>
+
+      <!-- Darks row -->
+      <div class="mask-row-wrap">
+        <span class="mask-row-label">D</span>
+        <div class="mask-row">
+          <div class="mask-btn d1" data-mask="D1" role="button" data-help="Darks 1 — Broad shadows (1 − x)">D1</div>
+          <div class="mask-btn d2" data-mask="D2" role="button" data-help="Darks 2 — Shadows ((1 − x)²)">D2</div>
+          <div class="mask-btn d3" data-mask="D3" role="button" data-help="Darks 3 — Deeper shadows ((1 − x)³)">D3</div>
+          <div class="mask-btn d4" data-mask="D4" role="button" data-help="Darks 4 — Tighter shadows ((1 − x)⁴)">D4</div>
+          <div class="mask-btn d5" data-mask="D5" role="button" data-help="Darks 5 — Very deep shadows ((1 − x)⁵)">D5</div>
+          <div class="mask-btn d6 last" data-mask="D6" role="button" data-help="Darks 6 — Extreme shadows ((1 − x)⁶)">D6</div>
+        </div>
+      </div>
+
+      <!-- Midtones row -->
+      <div class="mask-row-wrap last-row">
+        <span class="mask-row-label">M</span>
+        <div class="mask-row">
+          <div class="mask-btn m1" data-mask="M1" role="button" data-help="Midtones 1 — Broad smooth midtones 4x(1 − x)">M1</div>
+          <div class="mask-btn m2" data-mask="M2" role="button" data-help="Midtones 2 — Balanced midtones (m²)">M2</div>
+          <div class="mask-btn m3" data-mask="M3" role="button" data-help="Midtones 3 — Focused midtones (m³)">M3</div>
+          <div class="mask-btn m4" data-mask="M4" role="button" data-help="Midtones 4 — Tight midtones (m⁴)">M4</div>
+          <div class="mask-btn m5" data-mask="M5" role="button" data-help="Midtones 5 — Narrow midtones (m⁶)">M5</div>
+          <div class="mask-btn m6 last" data-mask="M6" role="button" data-help="Midtones 6 — Very tight midtones (m⁹)">M6</div>
+        </div>
+      </div>
+
+      <!-- Quick Mask Toolbar -->
+      <div class="tool-strip">
+        <div id="btnInvert" class="mini-btn" role="button" data-help="Invert the currently previewed mask">Invert</div>
+        <div id="btnOverlay" class="mini-btn" role="button" data-help="Switch between Grayscale mask and Red Overlay">Overlay</div>
+        <div id="btnDlgLevels" class="mini-btn" role="button" data-help="Open Photoshop Levels dialog on preview">Levels…</div>
+        <div id="btnDlgCurves" class="mini-btn last" role="button" data-help="Open Photoshop Curves dialog on preview">Curves…</div>
+      </div>
+    </div>
+
+    <!-- 3. REFINE Section (collapsible) -->
+    <div class="section">
+      <div class="section-head clickable" id="refineToggle"
+        data-help="Expand or collapse non-destructive mask refinement sliders">
+        <span class="section-label no-mb">
+          <span class="caret" id="refineCaret">▸</span> REFINE
+        </span>
+        <span id="btnResetRefine" class="link-btn" role="button"
+          data-help="Reset all refinement sliders to neutral">Reset</span>
+      </div>
+
+      <div class="refine-body is-collapsed" id="refineBody">
+        <div class="slider-row">
+          <span class="sl-label">Blacks</span>
+          <input id="slBlack" class="sl-input" type="range" min="0" max="240" step="1" value="0" />
+          <span class="sl-val" id="valBlack">0</span>
+        </div>
+        <div class="slider-row">
+          <span class="sl-label">Gamma</span>
+          <input id="slGamma" class="sl-input" type="range" min="0.25" max="3.00" step="0.05" value="1.00" />
+          <span class="sl-val" id="valGamma">1.00</span>
+        </div>
+        <div class="slider-row">
+          <span class="sl-label">Whites</span>
+          <input id="slWhite" class="sl-input" type="range" min="15" max="255" step="1" value="255" />
+          <span class="sl-val" id="valWhite">255</span>
+        </div>
+        <div class="slider-row last-row">
+          <span class="sl-label">Feather</span>
+          <input id="slBlur" class="sl-input" type="range" min="0" max="30" step="0.5" value="0" />
+          <span class="sl-val" id="valBlur">0px</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. OUTPUT Section -->
+    <div class="section">
+      <div class="section-label">OUTPUT</div>
+
+      <div class="adj-row">
+        <!-- Curves (pure filled SVG) -->
+        <div class="adj-btn" data-output="curves" role="button" data-help="Create Curves adjustment layer with this mask">
+          <svg viewBox="0 0 16 16" width="15" height="15">
+            <path class="ico-fill-dim" fill="#787878" d="M2 2h12v12H2V2zm1.2 1.2v9.6h9.6V3.2H3.2z"/>
+            <path class="ico-fill" fill="#e0e0e0" d="M12.9 3.6c-2.6.4-3.7 2.2-4.6 3.7C7.4 8.9 6.5 10.4 3.4 11l.3 1.4c3.7-.7 5-2.7 5.9-4.3.8-1.4 1.6-2.8 3.6-3.1l-.3-1.4z"/>
+          </svg>
+          <span>Curves</span>
+        </div>
+        <!-- Levels -->
+        <div class="adj-btn" data-output="levels" role="button" data-help="Create Levels adjustment layer with this mask">
+          <svg viewBox="0 0 16 16" width="15" height="15">
+            <rect class="ico-fill" fill="#e0e0e0" x="2" y="8" width="1.7" height="3.5" rx="0.4"/>
+            <rect class="ico-fill" fill="#e0e0e0" x="4.6" y="5" width="1.7" height="6.5" rx="0.4"/>
+            <rect class="ico-fill" fill="#e0e0e0" x="7.2" y="3" width="1.7" height="8.5" rx="0.4"/>
+            <rect class="ico-fill" fill="#e0e0e0" x="9.8" y="6.2" width="1.7" height="5.3" rx="0.4"/>
+            <rect class="ico-fill" fill="#e0e0e0" x="12.4" y="8.8" width="1.7" height="2.7" rx="0.4"/>
+            <rect class="ico-fill-dim" fill="#787878" x="1.6" y="11.2" width="12.8" height="1"/>
+            <polygon class="ico-fill" fill="#e0e0e0" points="2.8,12.5 1.5,14.5 4.1,14.5"/>
+            <polygon class="ico-fill" fill="#e0e0e0" points="8,12.5 6.7,14.5 9.3,14.5"/>
+            <polygon class="ico-fill" fill="#e0e0e0" points="13.2,12.5 11.9,14.5 14.5,14.5"/>
+          </svg>
+          <span>Levels</span>
+        </div>
+        <!-- Brightness / Contrast -->
+        <div class="adj-btn" data-output="brightnessContrast" role="button" data-help="Create Brightness/Contrast adjustment layer">
+          <svg viewBox="0 0 16 16" width="15" height="15">
+            <path class="ico-fill" fill="#e0e0e0" d="M8 2.2a5.8 5.8 0 1 0 0 11.6 5.8 5.8 0 0 0 0-11.6zm0 10.3A4.5 4.5 0 0 1 8 3.5v9z"/>
+            <path class="ico-fill-dim" fill="#787878" d="M8 3.5a4.5 4.5 0 0 1 0 9V3.5z"/>
+          </svg>
+          <span>Bright</span>
+        </div>
+        <!-- Hue / Saturation -->
+        <div class="adj-btn last" data-output="hueSaturation" role="button" data-help="Create Hue/Saturation adjustment layer">
+          <svg viewBox="0 0 16 16" width="15" height="15">
+            <path class="ico-fill" fill="#e0e0e0" d="M2 3.8h12v3H2v-3zm1.2 1.1v.8h2.6v-.8H3.2zm3.8 0v.8h5.8v-.8H7z"/>
+            <path class="ico-fill" fill="#e0e0e0" d="M2 9.2h12v3H2v-3zm1.2 1.1v.8h5.2v-.8H3.2zm6.4 0v.8h3.2v-.8H9.6z"/>
+          </svg>
+          <span>Hue/Sat</span>
+        </div>
+      </div>
+
+      <div class="adj-row">
+        <!-- Vibrance -->
+        <div class="adj-btn" data-output="vibrance" role="button" data-help="Create Vibrance adjustment layer">
+          <svg viewBox="0 0 16 16" width="15" height="15">
+            <path class="ico-fill" fill="#e0e0e0" d="M8 2.3L1.8 13.2h12.4L8 2.3zm0 2.7l3.9 6.9H4.1L8 5z"/>
+            <polygon class="ico-fill-dim" fill="#787878" points="8,6.7 5.7,10.8 10.3,10.8"/>
+          </svg>
+          <span>Vibrance</span>
+        </div>
+        <!-- Color Balance -->
+        <div class="adj-btn" data-output="colorBalance" role="button" data-help="Create Color Balance adjustment layer">
+          <svg viewBox="0 0 16 16" width="15" height="15">
+            <rect class="ico-fill" fill="#e0e0e0" x="7.3" y="2.6" width="1.4" height="10.2"/>
+            <rect class="ico-fill" fill="#e0e0e0" x="4.5" y="12.4" width="7" height="1.4" rx="0.5"/>
+            <polygon class="ico-fill" fill="#e0e0e0" points="2.2,6.2 13.8,4 14,5.2 2.4,7.4"/>
+            <polygon class="ico-fill" fill="#e0e0e0" points="2.6,7.2 1.2,10.2 4,10.2"/>
+            <polygon class="ico-fill" fill="#e0e0e0" points="13.4,5.2 12,8.2 14.8,8.2"/>
+          </svg>
+          <span>Color Bal</span>
+        </div>
+        <!-- Photo Filter -->
+        <div class="adj-btn" data-output="photoFilter" role="button" data-help="Create Photo Filter adjustment layer">
+          <svg viewBox="0 0 16 16" width="15" height="15">
+            <path class="ico-fill" fill="#e0e0e0" d="M8 2.2a5.8 5.8 0 1 0 0 11.6 5.8 5.8 0 0 0 0-11.6zm0 10.3a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/>
+            <path class="ico-fill-dim" fill="#787878" d="M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
+          </svg>
+          <span>Photo Flt</span>
+        </div>
+        <!-- Exposure -->
+        <div class="adj-btn last" data-output="exposure" role="button" data-help="Create Exposure adjustment layer">
+          <svg viewBox="0 0 16 16" width="15" height="15">
+            <path class="ico-fill" fill="#e0e0e0" d="M2 2h12v12H2V2zm1.2 1.2v8.7L11.9 3.2H3.2zm9.6.9L4.1 12.8h8.7V4.1z"/>
+            <path class="ico-fill" fill="#e0e0e0" d="M4.2 5.4h1.1V4.3h1v1.1h1.1v1H6.3v1.1h-1V6.4H4.2v-1z"/>
+            <rect class="ico-fill" fill="#e0e0e0" x="8.6" y="10" width="3.2" height="1.1"/>
+          </svg>
+          <span>Exposure</span>
+        </div>
+      </div>
+
+      <div class="adj-row last-adj">
+        <!-- Black & White -->
+        <div class="adj-btn" data-output="blackAndWhite" role="button" data-help="Create Black & White adjustment layer">
+          <svg viewBox="0 0 16 16" width="15" height="15">
+            <path class="ico-fill" fill="#e0e0e0" d="M2 2.4h12v11.2H2V2.4zm1.2 1.2v8.8l8.8-8.8H3.2z"/>
+          </svg>
+          <span>B &amp; W</span>
+        </div>
+        <!-- Selective Color -->
+        <div class="adj-btn" data-output="selectiveColor" role="button" data-help="Create Selective Color adjustment layer">
+          <svg viewBox="0 0 16 16" width="15" height="15">
+            <circle class="ico-fill" fill="#e0e0e0" cx="8" cy="5.4" r="2.7"/>
+            <circle class="ico-fill-mid" fill="#a8a8a8" cx="5.4" cy="9.9" r="2.7"/>
+            <circle class="ico-fill-dim" fill="#787878" cx="10.6" cy="9.9" r="2.7"/>
+          </svg>
+          <span>Sel Color</span>
+        </div>
+        <!-- Gradient Map -->
+        <div class="adj-btn" data-output="gradientMap" role="button" data-help="Create Gradient Map adjustment layer">
+          <svg viewBox="0 0 16 16" width="15" height="15">
+            <path class="ico-fill" fill="#e0e0e0" d="M2 3.5h12v9H2v-9zm1.2 1.2v6.6h9.6V4.7H3.2z"/>
+            <rect class="ico-fill" fill="#e0e0e0" x="3.2" y="4.7" width="2.4" height="6.6"/>
+            <rect class="ico-fill-mid" fill="#a8a8a8" x="5.6" y="4.7" width="2.4" height="6.6"/>
+            <rect class="ico-fill-dim" fill="#787878" x="8" y="4.7" width="2.4" height="6.6"/>
+          </svg>
+          <span>Grad Map</span>
+        </div>
+        <!-- Solid Color -->
+        <div class="adj-btn last" data-output="solidColor" role="button" data-help="Create Solid Color fill layer (opens Color Picker)">
+          <svg viewBox="0 0 16 16" width="15" height="15">
+            <rect class="ico-fill" fill="#e0e0e0" x="2.2" y="2.4" width="11.6" height="8" rx="0.8"/>
+            <path class="ico-fill-dim" fill="#787878" d="M2.2 11.4h11.6v2.2H2.2v-2.2z"/>
+          </svg>
+          <span>Solid Clr</span>
+        </div>
+      </div>
+
+      <!-- Primary Direct Outputs -->
+      <div class="action-row">
+        <div class="action-btn action-btn-primary" data-output="applyMask" role="button"
+          data-help="Apply active mask directly as a layer mask on your selected layer">Apply Mask</div>
+        <div class="action-btn last" data-output="selection" role="button"
+          data-help="Load active mask as a native selection (marching ants)">Selection</div>
+      </div>
+      <div class="action-row last-adj">
+        <div class="action-btn" data-output="channel" role="button"
+          data-help="Save active mask as a permanent Alpha Channel">Channel</div>
+        <div class="action-btn last" data-output="dodgeBurn" role="button"
+          data-help="Create 50% gray Soft Light Dodge & Burn layer + Brush">Dodge &amp; Burn</div>
+      </div>
+
+      <div class="output-opts">
+        <div class="chk-label" data-help="Keep the Lumi Mask source group (hidden) for fast multi-mask output">
+          <input type="checkbox" id="chkKeepPreview" />
+          <label for="chkKeepPreview" class="chk-text">Keep source</label>
+        </div>
+        <div class="chk-label" data-help="Invert the mask when outputting (preview unchanged)">
+          <input type="checkbox" id="chkInvertOut" />
+          <label for="chkInvertOut" class="chk-text">Invert output</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status / Help Bar -->
+    <div class="status-bar" id="statusBar">
+      <span id="statusText">Ready — click LUMINOSITY or any mask</span>
+    </div>
+  </div>
+
+  <script src="js/engine.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
